@@ -131,6 +131,24 @@ SELECT count(*) FROM usuarios;  -- debe dar 3
 
 > No escribas la contraseña en el repositorio ni en capturas de pantalla.
 
+### Opción C: script del proyecto (recomendada)
+
+El repositorio incluye `pruebas/cargar-base-nube.ps1`, que conecta con SSL y ejecuta `db/init.sql` sin repetir datos si la tabla ya existe.
+
+1. Crea `.env.cloud` en la raíz del proyecto (está en `.gitignore`, no se sube):
+
+```env
+DATABASE_URL_EXTERNA=postgresql://USUARIO:CLAVE@HOST:PUERTO/BASE
+```
+
+2. Ejecuta:
+
+```powershell
+pwsh -File pruebas\cargar-base-nube.ps1
+```
+
+Debe terminar con `Filas en usuarios: 3 (esperado: 3)`.
+
 ---
 
 ## Paso 4. Crear el servicio web en Render

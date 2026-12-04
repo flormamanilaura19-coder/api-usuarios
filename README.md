@@ -103,6 +103,12 @@ node scripts/pruebas-abuso.js flood 30
 node scripts/pruebas-abuso.js grande
 ```
 
+Carga del esquema en la base de la nube (lee `.env.cloud` con `DATABASE_URL_EXTERNA`):
+
+```powershell
+pwsh -File pruebas\cargar-base-nube.ps1
+```
+
 Verificación del servicio publicado (Anexo 3):
 
 ```powershell
