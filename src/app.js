@@ -44,7 +44,7 @@ app.get('/api/salud', async (req, res) => {
   res.json({
     estado: 'ok',
     entorno: config.entorno,
-    version: '1.0.1',
+    version: '1.0.2',
     hora: rows[0].hora,
   });
 });
